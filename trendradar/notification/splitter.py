@@ -1019,6 +1019,14 @@ def split_content_into_batches(
         if region_produced_content:
             has_region_content = True
 
+            # Telegram: the AI summary gets its own message; the news starts in the next one
+            later = region_order[region_order.index(region) + 1:]
+            news_follows = ("rss" in later and rss_items) or ("hotlist" in later and report_data["stats"])
+            if region == "ai_analysis" and format_type == "telegram" and news_follows:
+                _safe_append_batch(batches, current_batch, base_footer, max_bytes, base_header)
+                current_batch = base_header
+                current_batch_has_content = False
+
     if report_data["failed_ids"]:
         failed_header = ""
         if format_type == "wework":
