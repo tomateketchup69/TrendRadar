@@ -253,24 +253,24 @@ def render_ai_analysis_telegram(result: AIAnalysisResult) -> str:
     if not result.success:
         if result.skipped:
             return f"ℹ️ {_escape_html(result.error)}"
-        return f"⚠️ AI 分析失败: {_escape_html(result.error)}"
+        return f"⚠️ AI analysis failed: {_escape_html(result.error)}"
 
-    lines = ["<b>✨ AI 热点分析</b>", ""]
+    lines = ["<b>✨ AI BRIEFING</b>", ""]
 
     if result.core_trends:
         lines.extend(["<b>TOP STORIES</b>", _escape_html(_format_list_content(result.core_trends)), ""])
 
     if result.sentiment_controversy:
-        lines.extend(["<b>舆论风向争议</b>", _escape_html(_format_list_content(result.sentiment_controversy)), ""])
+        lines.extend(["<b>DEBATE</b>", _escape_html(_format_list_content(result.sentiment_controversy)), ""])
 
     if result.signals:
         lines.extend(["<b>PRICES AND MOVES</b>", _escape_html(_format_list_content(result.signals)), ""])
 
     if result.rss_insights:
-        lines.extend(["<b>RSS CYBER AND NICHE</b>", _escape_html(_format_list_content(result.rss_insights)), ""])
+        lines.extend(["<b>CYBER AND NICHE</b>", _escape_html(_format_list_content(result.rss_insights)), ""])
 
     if result.search_insights:
-        lines.extend(["<b>联网搜索专题研判</b>", _escape_html(_format_list_content(result.search_insights)), ""])
+        lines.extend(["<b>WEB SEARCH</b>", _escape_html(_format_list_content(result.search_insights)), ""])
 
     if result.outlook_strategy:
         lines.extend(["<b>DATES AND PENDING</b>", _escape_html(_format_list_content(result.outlook_strategy)), ""])
@@ -278,7 +278,7 @@ def render_ai_analysis_telegram(result: AIAnalysisResult) -> str:
     if result.standalone_summaries:
         summaries_text = _format_standalone_summaries(result.standalone_summaries)
         if summaries_text:
-            lines.extend(["<b>独立源点速览</b>", _escape_html(summaries_text)])
+            lines.extend(["<b>OTHER SOURCES</b>", _escape_html(summaries_text)])
 
     return "\n".join(lines)
 

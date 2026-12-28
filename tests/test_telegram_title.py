@@ -60,7 +60,7 @@ class TelegramTitleTests(unittest.TestCase):
         text = "\n".join("".join(root.itertext()) for root in roots)
         for label in (
             "Report <today>", "2 <beta>", "Failed <feed>", "Tech & AI", "R&D <news>",
-            "Hot & Co (1 条)", "Feed & Co (1 条)", "Time <now>",
+            "Hot & Co (1)", "Feed & Co (1)", "Time <now>",
             "Platform & Co", f"A < B ({url})", "Stream & Co", "C > D - E & F",
         ):
             self.assertIn(label, text)

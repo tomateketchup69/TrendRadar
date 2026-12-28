@@ -30,6 +30,7 @@ from urllib.parse import urlparse
 import requests
 
 from .batch import add_batch_headers, get_max_batch_header_size
+from .english_labels import to_english_labels
 from .formatters import convert_markdown_to_mrkdwn, strip_markdown
 
 
@@ -577,6 +578,7 @@ def send_to_telegram(
 
     # 统一添加批次头部（已预留空间，不会超限）
     batches = add_batch_headers(batches, "telegram", batch_size)
+    batches = [to_english_labels(batch) for batch in batches]
 
     print(f"{log_prefix}消息分为 {len(batches)} 批次发送 [{report_type}]")
 

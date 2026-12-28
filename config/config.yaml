@@ -149,7 +149,7 @@ rss:
 
     - id: "yahoo-finance"
       name: "Yahoo Finance"
-      url: "https://finance.yahoo.com/news/rssindex"
+      url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US"
 
     - id: "fed"
       name: "Federal Reserve"
@@ -178,6 +178,7 @@ rss:
     - id: "watchpro"
       name: "WatchPro"
       url: "https://www.watchpro.com/feed/"
+      enabled: false                  # site refuses automated readers (HTTP 403)
 
 
 # ===============================================================
